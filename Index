@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sua Página de Captura</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: #f5f5f7;
+      color: #111827;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e5f3ff;
+      color: #1d4ed8;
+      font-size: 0.75rem;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #4b5563;
+      margin-bottom: 16px;
+    }
+
+    .bullets {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .bullets li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .bullets span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid #16a34a;
+      color: #16a34a;
+      font-size: 0.75rem;
+      margin-right: 8px;
+    }
+
+    .social-proof {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #4b5563;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: #374151;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.15);
+    }
+
+    button {
+      margin-top: 4px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease,
+        opacity 0.08s ease;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.4);
+      opacity: 0.95;
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+      opacity: 0.9;
+    }
+
+    .terms {
+      font-size: 0.7rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    .section {
+      margin-top: 32px;
+    }
+
+    .section h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .section p {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 12px;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .benefit-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      margin-top: 32px;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .benefits {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .container {
+        padding: 16px 14px 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">SeuLogo</div>
+    </header>
+
+    <main class="hero">
+      <div>
+        <div class="badge">Treinamento gratuito • 100% online</div>
+        <h1>Coloque aqui a grande promessa do seu produto/serviço</h1>
+        <p class="subtitle">
+          Em 1 ou 2 linhas, explique de forma simples o que a pessoa vai
+          ganhar se se cadastrar agora.
+        </p>
+
+        <ul class="bullets">
+          <li>
+            <span>✓</span> Benefício 1 bem claro e específico.
+          </li>
+          <li>
+            <span>✓</span> Benefício 2 mostrando o resultado desejado.
+          </li>
+          <li>
+            <span>✓</span> Benefício 3 gerando curiosidade e valor.
+          </li>
+        </ul>
+
+        <p class="social-proof">
+          +1.200 pessoas já participaram — entre para a lista ainda hoje.
+        </p>
+      </div>
+
+      <aside class="card">
+        <h2>Inscreva-se gratuitamente</h2>
+        <p>
+          Preencha seus dados abaixo para receber o acesso direto no seu e-mail.
+        </p>
+
+        <form
+          method="post"
+          action="COLE_AQUI_A_URL_DA_SUA_FERRAMENTA_DE_EMAIL"
+        >
+          <div>
+            <label for="nome">Nome completo</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              placeholder="Seu nome"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="email">E-mail</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="seuemail@exemplo.com"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="telefone">WhatsApp (opcional)</label>
+            <input
+              type="tel"
+              id="telefone"
+              name="telefone"
+              placeholder="(00) 00000-0000"
+            />
+          </div>
+
+          <button type="submit">Quero entrar na lista</button>
+        </form>
+
+        <p class="terms">
+          Nunca enviaremos spam. Você poderá sair da lista com 1 clique.
+        </p>
+      </aside>
+    </main>
+
+    <section class="section">
+      <h3>O que você vai aprender / receber?</h3>
+      <p>
+        Use esta seção para explicar em poucas palavras o conteúdo principal:
+        módulos, aulas, materiais, bônus, etc.
+      </p>
+
+      <div class="benefits">
+        <div class="benefit-card">
+          <strong>Módulo 1:</strong> descrição rápida do primeiro ponto chave.
+        </div>
+        <div class="benefit-card">
+          <strong>Módulo 2:</strong> o que a pessoa será capaz de fazer depois.
+        </div>
+        <div class="benefit-card">
+          <strong>Bônus:</strong> algo extra que gere vontade de se cadastrar.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="ano"></span> Sua Marca. Todos os direitos reservados.
+    </footer>
+  </div>
+
+  <script>
+    // Atualiza o ano automaticamente
+    document.getElementById("ano").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
